@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Bharathi 💗</title>
+
+<style>
+body {
+  margin: 0;
+  text-align: center;
+  font-family: Arial;
+  background: linear-gradient(to right, pink, white);
+  overflow: hidden;
+}
+
+h1 {
+  color: deeppink;
+  font-size: 40px;
+}
+
+p {
+  font-size: 20px;
+  color: #333;
+  padding: 20px;
+}
+
+/* 💗 Floating Hearts */
+.heart {
+  position: absolute;
+  color: deeppink;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+
+/* Button */
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  background: deeppink;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#mainContent {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD PAGE -->
+<div id="login">
+  <h1>Hey Bharathi Kannamma 💗</h1>
+  <p>Enter our special password 💗</p>
+
+  <input type="password" id="pass" placeholder="Enter password">
+  <br><br>
+  <button onclick="checkPass()">Enter 💗</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+  <h1>Advance Happy Birthday Bharathi Kannamma 💗</h1>
+
+  <p>
+    My best friend 🫂, My princess 👸🏻, My love 😘, My everything 🎀 💗 <br><br>
+    I love you always 🫀 💗
+  </p>
+</div>
+
+<!-- 💗 MUSIC -->
+<audio id="bgmusic" loop>
+  <source src="YOUR_SONG_LINK_HERE.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function checkPass() {
+  var password = document.getElementById("pass").value;
+
+  if(password === "143") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("bgmusic").play();
+    createHearts();
+  } else {
+    alert("Wrong password 😜");
+  }
+}
+
+// 💗 Floating hearts
+function createHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
